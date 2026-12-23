@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #11100e;
+    color: #f6f2eb;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-cream antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    background: rgba(214, 184, 138, 0.28);
+    color: #fffdf9;
+  }
+}
+
+/* Dotted menu leader line */
+.menu-leader {
+  flex: 1;
+  margin: 0 0.9rem;
+  border-bottom: 1px dotted rgba(214, 184, 138, 0.28);
+  transform: translateY(-5px);
+}
+
+/* Simple hairline ornament */
+.copper-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.copper-divider::before,
+.copper-divider::after {
+  content: '';
+  height: 1px;
+  width: 4.5rem;
+  background: linear-gradient(90deg, transparent, rgba(214, 184, 138, 0.5), transparent);
+}
+
+/* Clean, timeless buttons */
+.btn-copper {
+  @apply inline-flex items-center justify-center gap-2 rounded-full bg-copper px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:bg-amber hover:shadow-glow active:scale-[0.98];
+}
+
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 bg-obsidian/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-sm transition-all duration-300 hover:border-copper hover:bg-copper/10 hover:text-amber active:scale-[0.98];
+}
+
+/* Soft horizontal ticker */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
