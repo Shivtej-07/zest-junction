@@ -5,53 +5,85 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #11100e;
-    color: #f6f2eb;
+    background-color: #faf6f0;
+    color: #231a15;
   }
 
   body {
-    @apply bg-obsidian font-sans text-cream antialiased overflow-x-hidden;
+    background-color: #faf6f0;
+    color: #231a15;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(214, 184, 138, 0.28);
-    color: #fffdf9;
+    background: rgba(107, 28, 28, 0.16);
+    color: #4d1313;
   }
 }
 
-/* Dotted menu leader line */
-.menu-leader {
-  flex: 1;
-  margin: 0 0.9rem;
-  border-bottom: 1px dotted rgba(214, 184, 138, 0.28);
-  transform: translateY(-5px);
+@layer components {
+  /* Classic dotted menu leader line */
+  .menu-leader {
+    flex: 1;
+    margin: 0 0.75rem;
+    border-bottom: 1.5px dotted rgba(184, 137, 63, 0.48);
+    transform: translateY(-5px);
+  }
+
+  /* Subtle gold ornament divider */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    height: 1px;
+    width: 4.5rem;
+    background: linear-gradient(90deg, transparent, #b8893f, transparent);
+  }
+
+  /* Primary royal maroon button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 active:scale-[0.98];
+    background-color: #6b1c1c;
+    box-shadow: 0 10px 30px -15px rgba(35, 26, 21, 0.18);
+  }
+  .btn-primary:hover {
+    background-color: #4d1313;
+    box-shadow: 0 22px 50px -24px rgba(77, 19, 19, 0.35);
+  }
+
+  /* Forest green / WhatsApp accent button */
+  .btn-veg {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 active:scale-[0.98];
+    background-color: #1d4f38;
+    box-shadow: 0 10px 30px -15px rgba(35, 26, 21, 0.18);
+  }
+  .btn-veg:hover {
+    background-color: #143928;
+  }
+
+  /* Secondary clean outline button for light sections */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-300 active:scale-[0.98];
+    border: 1px solid rgba(107, 28, 28, 0.32);
+    background-color: #fffdf9;
+    color: #6b1c1c;
+  }
+  .btn-secondary:hover {
+    border-color: #6b1c1c;
+    background-color: #6b1c1c;
+    color: #ffffff;
+  }
 }
 
-/* Simple hairline ornament */
-.copper-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-.copper-divider::before,
-.copper-divider::after {
-  content: '';
-  height: 1px;
-  width: 4.5rem;
-  background: linear-gradient(90deg, transparent, rgba(214, 184, 138, 0.5), transparent);
-}
-
-/* Clean, timeless buttons */
-.btn-copper {
-  @apply inline-flex items-center justify-center gap-2 rounded-full bg-copper px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-obsidian transition-all duration-300 hover:bg-amber hover:shadow-glow active:scale-[0.98];
-}
-
-.btn-outline {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 bg-obsidian/35 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-cream backdrop-blur-sm transition-all duration-300 hover:border-copper hover:bg-copper/10 hover:text-amber active:scale-[0.98];
-}
-
-/* Soft horizontal ticker */
+/* Soft horizontal marquee */
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);
